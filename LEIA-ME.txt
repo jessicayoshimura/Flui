@@ -1,0 +1,29 @@
+FLUI 2.0 - Sua rotina no ritmo certo
+
+PUBLICAR NA VERCEL
+1. Extraia o zip. O index.html tem que ficar na RAIZ do projeto (arquivos soltos).
+2. Vercel: envie a pasta pelo GitHub ligado ao projeto (ou pelo programa de linha de comando: vercel --prod dentro da pasta).
+3. O arquivo vercel.json já impede que o navegador guarde versões antigas do index.html e do sw.js. Não precisa de variáveis de ambiente (esta versão não usa servidor nem IA).
+4. No iPhone: feche o app por completo e abra de novo. Se o ícone for antigo, apague da tela inicial e adicione de novo pelo Safari (Compartilhar > Adicionar à Tela de Início).
+
+ANTES DE ATUALIZAR UM SITE JÁ EM USO
+Os dados ficam no navegador de cada endereço. Faça um backup (Mais > Backup e restauração > Exportar tudo). A atualização não apaga nada: antes de mudar a estrutura o app guarda uma cópia (flui-antes-v2) e as chaves de armazenamento continuam as mesmas.
+
+NOVIDADES DESTA VERSÃO
+- PORQUINHO (aba que substitui "Gastos"; tudo o que existia continua lá embaixo):
+  saldo do mês (entradas - despesas), botões + Entrada e - Despesa (descrição, valor, data, categoria, forma de pagamento, responsável, observações), histórico do mês com filtro por categoria, editar e excluir com Desfazer, Registrar gasto com foto da nota.
+  Limites e metas: limite mensal geral e por categoria com valor disponível e alertas configuráveis (70/90/100%), metas de economia, categorias editáveis.
+  Relatórios: por categoria, por estabelecimento e últimos 6 meses.
+- Aviso se uma nota igual (mesma data, valor e mercado) for registrada duas vezes.
+- Adicionar item na lista de compras não gera despesa; marcar como comprado e finalizar a compra também não. Só um gasto confirmado entra no Porquinho.
+- Service Worker agora busca a versão nova primeiro (offline usa a cópia guardada) e há vercel.json contra cache antigo.
+
+SEGURANÇA DOS DADOS
+Tudo fica no aparelho (localStorage; fotos das notas no IndexedDB). Cada gravação é conferida; se falhar, aparece uma faixa vermelha. Há cópia de recuperação e uma cópia automática por dia (3 dias). O backup em arquivo inclui os dados novos e as fotos. Limpar os dados do Safari apaga as cópias do navegador: exporte um arquivo de vez em quando.
+
+NÃO FOI FEITO NESTA VERSÃO (ainda)
+- Leitura da nota com IA de visão: exige uma função no servidor da Vercel e uma chave de API sua (variável de ambiente), com custo por nota e envio da foto a um serviço externo. Hoje a leitura é local (Tesseract) e só identifica o total (合計) e linhas simples; o recorte/correção de perspectiva automáticos não existem.
+- Histórico de preços por produto (comparar um produto entre compras) e leitura confiável de descontos e impostos por item.
+- Notificações em segundo plano: não existem. O que existe é o botão "Agenda" nos lembretes, que leva o compromisso para a Agenda do iPhone.
+- Estoque com mínimo/consumo médio, tarefas mensais e com tempo estimado, área infantil ampliada (agenda escolar, tamanhos, materiais), busca geral e período personalizado nos relatórios.
+- Sincronização entre aparelhos (precisaria de nuvem e login).

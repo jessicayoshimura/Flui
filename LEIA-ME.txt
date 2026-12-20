@@ -2,28 +2,45 @@ FLUI 2.0 - Sua rotina no ritmo certo
 
 PUBLICAR NA VERCEL
 1. Extraia o zip. O index.html tem que ficar na RAIZ do projeto (arquivos soltos).
-2. Vercel: envie a pasta pelo GitHub ligado ao projeto (ou pelo programa de linha de comando: vercel --prod dentro da pasta).
-3. O arquivo vercel.json já impede que o navegador guarde versões antigas do index.html e do sw.js. Não precisa de variáveis de ambiente (esta versão não usa servidor nem IA).
+2. Vercel: envie a pasta pelo GitHub ligado ao projeto (ou, no computador, rode "vercel --prod" dentro da pasta).
+3. O vercel.json impede que o navegador guarde versões antigas do index.html e do sw.js. O app funciona localmente; recursos de conta/nuvem dependem do ambiente Claude e não devem ser considerados um backup garantido.
 4. No iPhone: feche o app por completo e abra de novo. Se o ícone for antigo, apague da tela inicial e adicione de novo pelo Safari (Compartilhar > Adicionar à Tela de Início).
 
 ANTES DE ATUALIZAR UM SITE JÁ EM USO
-Os dados ficam no navegador de cada endereço. Faça um backup (Mais > Backup e restauração > Exportar tudo). A atualização não apaga nada: antes de mudar a estrutura o app guarda uma cópia (flui-antes-v2) e as chaves de armazenamento continuam as mesmas.
+Os dados ficam no navegador de cada endereço. Faça um backup (☰ > Backup e restauração > Exportar tudo). A atualização não apaga nada: as chaves de armazenamento são as mesmas e, antes de mudar a estrutura, o app guarda uma cópia (flui-antes-v2). Lançamentos antigos recebem a moeda que o app já usava (iene) e continuam iguais.
 
-NOVIDADES DESTA VERSÃO
-- PORQUINHO (aba que substitui "Gastos"; tudo o que existia continua lá embaixo):
-  saldo do mês (entradas - despesas), botões + Entrada e - Despesa (descrição, valor, data, categoria, forma de pagamento, responsável, observações), histórico do mês com filtro por categoria, editar e excluir com Desfazer, Registrar gasto com foto da nota.
-  Limites e metas: limite mensal geral e por categoria com valor disponível e alertas configuráveis (70/90/100%), metas de economia, categorias editáveis.
-  Relatórios: por categoria, por estabelecimento e últimos 6 meses.
-- Aviso se uma nota igual (mesma data, valor e mercado) for registrada duas vezes.
-- Adicionar item na lista de compras não gera despesa; marcar como comprado e finalizar a compra também não. Só um gasto confirmado entra no Porquinho.
-- Service Worker agora busca a versão nova primeiro (offline usa a cópia guardada) e há vercel.json contra cache antigo.
+PORQUINHO (aba "Porquinho")
+- Modo Simples (padrão) e Modo Completo, com botão para alternar. O app lembra o último modo e o último perfil. Os dois usam exatamente os mesmos dados.
+- Simples: botão grande "+ Adicionar gasto", gasto da semana e do mês com quanto ainda pode gastar, pendências ("Resolver depois"), contas próximas e últimas despesas.
+- Completo: saldo do mês (entradas - despesas), navegação por mês, simulador de compras, limites por categoria, histórico com filtro por categoria e por pessoa, registrar gasto com foto da nota, relatórios.
+- Registro rápido: só o valor é obrigatório. Moeda (JPY, BRL, USD, EUR e outras), categoria (padrão "Outros"), perfil da família (o último usado já vem marcado), data e observação. "Só o valor (completar depois)" guarda em "Resolver depois". Gastos favoritos com um toque. Frase como "gastei 850 ienes no mercado" é interpretada e você confirma antes de salvar; o botão de voz só aparece se o navegador permitir.
+- Moedas: cada lançamento guarda a sua moeda; moedas diferentes nunca são somadas (aparecem separadas como "Outras moedas"). Trocar a moeda principal não altera lançamentos antigos. Não há conversão automática.
+- Orçamento semanal e mensal, limite por categoria, avisos em 80% e 100% e "orçamento ultrapassado", sem repetir o aviso a cada abertura. Só entram despesas realizadas.
+- Perfis da família (criar, renomear, desativar), categorias (criar, renomear, desativar; categoria com lançamentos não pode ser apagada) e metas de economia com prazo.
+- Excluir com Desfazer. Adicionar item na lista de compras, marcar como comprado ou finalizar a compra não gera despesa; só um gasto confirmado entra no Porquinho. Nota repetida (mesma data, valor e mercado) gera aviso.
+
+- Converse com o Porquinho (botão "Falar com o Porquinho" nos dois modos): escreva ou fale "gastei 850 ienes no mercado" ou "recebi 3000 de salário" e ele mostra os dados para você confirmar, editar ou cancelar antes de anotar ("desfazer" remove o último lançamento feito por ali). Também responde com os seus dados: quanto gastei hoje/semana/mês (por categoria), quanto ainda posso gastar, saldo, últimas despesas, pendências, contas a vencer e onde mais gasto. É um assistente de frases simples que roda no próprio aparelho, sem internet e sem enviar nada a ninguém: NÃO é uma IA generativa e NÃO está no WhatsApp. O botão de voz depende do navegador.
 
 SEGURANÇA DOS DADOS
-Tudo fica no aparelho (localStorage; fotos das notas no IndexedDB). Cada gravação é conferida; se falhar, aparece uma faixa vermelha. Há cópia de recuperação e uma cópia automática por dia (3 dias). O backup em arquivo inclui os dados novos e as fotos. Limpar os dados do Safari apaga as cópias do navegador: exporte um arquivo de vez em quando.
+Os dados principais ficam no aparelho (localStorage; fotos das notas no IndexedDB). Cada gravação é conferida; se falhar, aparece uma faixa vermelha. Há cópia de recuperação e cópias automáticas recentes. O backup em arquivo é a forma mais segura de transportar seus dados. Limpar os dados do Safari pode apagar as cópias do navegador: exporte um arquivo regularmente. Se o app estiver rodando em um ambiente Claude com banco conectado, existe sincronização opcional; em uma publicação Vercel estática, não conte com sincronização entre aparelhos.
 
-NÃO FOI FEITO NESTA VERSÃO (ainda)
-- Leitura da nota com IA de visão: exige uma função no servidor da Vercel e uma chave de API sua (variável de ambiente), com custo por nota e envio da foto a um serviço externo. Hoje a leitura é local (Tesseract) e só identifica o total (合計) e linhas simples; o recorte/correção de perspectiva automáticos não existem.
-- Histórico de preços por produto (comparar um produto entre compras) e leitura confiável de descontos e impostos por item.
-- Notificações em segundo plano: não existem. O que existe é o botão "Agenda" nos lembretes, que leva o compromisso para a Agenda do iPhone.
-- Estoque com mínimo/consumo médio, tarefas mensais e com tempo estimado, área infantil ampliada (agenda escolar, tamanhos, materiais), busca geral e período personalizado nos relatórios.
-- Sincronização entre aparelhos (precisaria de nuvem e login).
+NÃO FEITO NESTA VERSÃO
+- Contas a pagar com status (pendente/paga/vencida) e recorrência semanal/anual, e despesas recorrentes com ocorrências previstas. Hoje existem as "Contas fixas" mensais (aviso 3 dias antes e botão "Paga" que lança o gasto).
+- Resumos automáticos (insights), relatórios por semana e por pessoa, comparação entre semanas e filtro por período, moeda e descrição.
+- Histórico de preços por produto e sugestões de lançamento a partir da nota.
+- Leitura da nota com IA e correção automática de perspectiva (exigiria servidor e chave de API). A leitura continua local e só encontra o total (合計).
+- Porquinho como IA generativa ou dentro do WhatsApp (exigiria servidor, chave de API, número comercial e banco de dados na nuvem).
+- Notificações em segundo plano (só o botão "Agenda" nos lembretes) e sincronização entre aparelhos.
+- Não testado em aparelho real: câmera, voz, instalação no iPhone e modo offline.
+
+
+MELHORIAS DESTA REVISÃO
+- A sincronização inicial agora não substitui dados locais existentes por uma cópia remota sem confirmação. Se o aparelho ainda não tiver dados locais, pode recuperar a cópia remota.
+- Em caso de falta de espaço no armazenamento, a rotina de gravação preserva a cópia anterior e tenta liberar apenas cópias automáticas antigas antes de falhar.
+- Atualizada a versão do cache offline para forçar a instalação desta revisão.
+- Mantidos os arquivos e a estrutura de dados existentes; nenhuma funcionalidade foi removida intencionalmente.
+- Validada a sintaxe JavaScript com Node.js e a integridade do ZIP.
+
+IMPORTANTE
+- Esta revisão foi validada estaticamente. Não foi possível testar câmera, microfone, sincronização em conta real, instalação PWA ou armazenamento em um iPhone real neste ambiente. A proteção de sincronização evita sobrescrita automática, mas ainda não faz mesclagem inteligente de alterações feitas em aparelhos diferentes.
+- Antes de publicar sobre uma instalação que já contém dados, exporte um backup em ☰ > Backup e restauração > Exportar tudo.

@@ -39,3 +39,8 @@ LEITURA DA NOTA FISCAL (atualização)
 - Se o total não bater com a soma dos itens, o app avisa; uma linha com preço que não foi lida vira um item marcado "não lido".
 - Para melhor resultado: nota reta, bem iluminada, sem sombra e sem dobras.
 - A tradução de nomes desconhecidos usa a internet (só o texto do produto é enviado); dá para desligar em "Mais opções".
+
+CALCULAR QUANTIDADES (Cardápio)
+- No Cardápio, toque em "Calcular quantidades". Modo Simples: gramas por pessoa por refeição. Modo Nutricional: meta de proteína por dia (o app usa uma tabela aproximada de proteína por 100 g, que você pode editar e ampliar).
+- Informe dias, refeições com proteína por dia e o alimento de cada refeição. O app mostra peso cru, peso depois do preparo (perda aplicada uma vez só) e proteína fornecida.
+- Informe o que já tem em casa (o app só desconta o que você digitar) e toque em "Adicionar à lista de compras": o item entra na lista de Compras sem duplicar e dá para editar a quantidade.

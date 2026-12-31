@@ -44,3 +44,8 @@ CALCULAR QUANTIDADES (Cardápio)
 - No Cardápio, toque em "Calcular quantidades". Modo Simples: gramas por pessoa por refeição. Modo Nutricional: meta de proteína por dia (o app usa uma tabela aproximada de proteína por 100 g, que você pode editar e ampliar).
 - Informe dias, refeições com proteína por dia e o alimento de cada refeição. O app mostra peso cru, peso depois do preparo (perda aplicada uma vez só) e proteína fornecida.
 - Informe o que já tem em casa (o app só desconta o que você digitar) e toque em "Adicionar à lista de compras": o item entra na lista de Compras sem duplicar e dá para editar a quantidade.
+
+SALVAMENTO DA CALCULADORA (atualização)
+- Tudo o que a pessoa digita em Calcular quantidades é salvo a cada tecla, neste aparelho (localStorage). Ao fechar e abrir de novo, o planejamento continua lá e o app abre direto no resultado.
+- No resultado, "Salvar este planejamento" guarda uma cópia com nome e data; no passo 1 aparece "Planejamentos salvos" com Abrir e excluir.
+- Na Vercel os dados ficam presos ao endereço do site: use sempre o mesmo endereço e faça backup de vez em quando (Mais > Backup e restauração).
